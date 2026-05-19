@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>我们的生活记录</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Couple Life Journal</p>
+          <h1>我们的生活记录</h1>
+        </div>
+        <div class="viewer-panel" aria-label="当前使用者">
+          <span>我是谁</span>
+          <div class="segmented" role="group" aria-label="选择当前使用者">
+            <button class="segment active" data-viewer="me">我</button>
+            <button class="segment" data-viewer="partner">TA</button>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">从今天起，把小日子认真收起来</p>
+            <h2>照片、日记、在线状态，都放在同一个温柔角落。</h2>
+            <p>
+              上传生活碎片，写下当天的心情，也能一眼看到彼此最近是否在线。
+            </p>
+            <div class="hero-actions">
+              <button class="primary-btn" id="openPhotoPicker">上传照片</button>
+              <button class="ghost-btn" id="focusDiary">写一篇日记</button>
+            </div>
+          </div>
+          <div class="memory-frame" aria-label="纪念日概览">
+            <div class="sun-print"></div>
+            <div>
+              <span class="small-label">在一起</span>
+              <strong id="daysTogether">0 天</strong>
+              <p id="sinceText">设置纪念日后开始计数</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="dashboard" aria-label="在线情况和纪念日设置">
+          <article class="status-panel">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Presence</p>
+                <h3>双方线上情况</h3>
+              </div>
+              <button class="icon-btn" id="toggleCurrentStatus" aria-label="切换我的在线状态" title="切换在线状态">
+                <span class="status-dot live"></span>
+              </button>
+            </div>
+            <div class="people-grid">
+              <div class="person-card" data-person-card="me">
+                <div class="avatar">我</div>
+                <div>
+                  <strong id="meNameLabel">我</strong>
+                  <p id="meStatus">离线</p>
+                </div>
+              </div>
+              <div class="person-card" data-person-card="partner">
+                <div class="avatar partner">TA</div>
+                <div>
+                  <strong id="partnerNameLabel">TA</strong>
+                  <p id="partnerStatus">离线</p>
+                </div>
+              </div>
+            </div>
+            <form class="settings-form" id="settingsForm">
+              <label>
+                我的称呼
+                <input id="meName" maxlength="12" placeholder="例如：小北" />
+              </label>
+              <label>
+                TA 的称呼
+                <input id="partnerName" maxlength="12" placeholder="例如：阿南" />
+              </label>
+              <label>
+                纪念日
+                <input id="anniversaryDate" type="date" />
+              </label>
+              <button class="secondary-btn" type="submit">保存设置</button>
+            </form>
+          </article>
+
+          <article class="quick-note">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Today</p>
+                <h3>今日一句</h3>
+              </div>
+            </div>
+            <blockquote id="dailyLine">一起把普通日子过成有回声的记忆。</blockquote>
+          </article>
+        </section>
+
+        <section class="content-grid">
+          <article class="photo-section">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Gallery</p>
+                <h3>照片墙</h3>
+              </div>
+              <label class="upload-btn">
+                <input id="photoInput" type="file" accept="image/*" multiple />
+                选择照片
+              </label>
+            </div>
+            <div class="gallery" id="gallery" aria-live="polite"></div>
+          </article>
+
+          <article class="diary-section">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Diary</p>
+                <h3>生活日记</h3>
+              </div>
+              <span class="count-pill" id="diaryCount">0 篇</span>
+            </div>
+            <form class="diary-form" id="diaryForm">
+              <input id="diaryTitle" maxlength="30" placeholder="今天的标题" required />
+              <textarea id="diaryContent" rows="6" placeholder="写下今天发生的小事、想对 TA 说的话..." required></textarea>
+              <button class="primary-btn" type="submit">保存日记</button>
+            </form>
+            <div class="diary-list" id="diaryList" aria-live="polite"></div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <template id="photoTemplate">
+      <figure class="photo-card">
+        <img alt="上传的生活照片" />
+        <figcaption>
+          <span></span>
+          <button type="button">删除</button>
+        </figcaption>
+      </figure>
+    </template>
+
+    <template id="diaryTemplate">
+      <article class="diary-card">
+        <div>
+          <time></time>
+          <button type="button">删除</button>
+        </div>
+        <h4></h4>
+        <p></p>
+      </article>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
